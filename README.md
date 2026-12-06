@@ -268,7 +268,7 @@ try {
 
 When an error caused the refusal, `$e->getErrorClass()` names its class, from the
 API's `data.errorClass`. `TypeError`, `ReferenceError` and `ActionError` are internal
-errors: the provider is notified, and repeating the same call will not help.
+errors: the provider is notified.
 `ServerStatusCodeError` means the messaging platform rejected the action, for example
 because the account lacks the permission or the target no longer exists. Other values
 can appear. It is `null` when the action was refused without an error (invalid input,

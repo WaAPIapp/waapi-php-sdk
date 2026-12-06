@@ -37,7 +37,7 @@ class FailedActionException extends Exception
      * action's answer at all.
      *
      * `TypeError`, `ReferenceError` and `ActionError` are internal errors: the provider is
-     * notified, and repeating the same call will not help. `ServerStatusCodeError` means the
+     * notified. `ServerStatusCodeError` means the
      * messaging platform rejected the action. Other values can appear.
      */
     public function getErrorClass(): ?string
