@@ -265,3 +265,19 @@ try {
     // "incorrect chatId format. ("bogus" is missing a domain, expected <id>@c.us.)"
 }
 ```
+
+When an error caused the refusal, `$e->getErrorClass()` names its class, from the
+API's `data.errorClass`. `TypeError`, `ReferenceError` and `ActionError` are internal
+errors: the provider is notified, and repeating the same call will not help.
+`ServerStatusCodeError` means the messaging platform rejected the action, for example
+because the account lacks the permission or the target no longer exists. Other values
+can appear. It is `null` when the action was refused without an error (invalid input,
+no permission for a group).
+
+```php
+} catch (FailedActionException $e) {
+    if ($e->getErrorClass() === 'ServerStatusCodeError') {
+        // rejected by the platform: check permissions and the target before retrying
+    }
+}
+```

@@ -55,7 +55,7 @@ trait FakesTheApi
      * The request reached the instance (outer status success) but the
      * instance refused the action (data.status error). Nothing was sent.
      */
-    protected function fakeRefusedAction(string $message, ?string $explanation = null): WaAPISdk
+    protected function fakeRefusedAction(string $message, ?string $explanation = null, array $extra = []): WaAPISdk
     {
         $this->recorded = [];
 
@@ -63,6 +63,7 @@ trait FakesTheApi
         if ($explanation !== null) {
             $data['explanation'] = $explanation;
         }
+        $data += $extra;
 
         $mock = new MockHandler(array_fill(0, 5, new Response(
             200,
