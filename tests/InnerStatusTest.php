@@ -27,8 +27,8 @@ class InnerStatusTest extends TestCase
 
     /**
      * `errorClass` tells an internal error (TypeError, ReferenceError, ActionError -- the
-     * provider is notified, retrying the same call will not help) apart from the messaging
-     * platform rejecting the action (ServerStatusCodeError). The message stays as it was.
+     * provider is notified) apart from the messaging platform rejecting the action
+     * (ServerStatusCodeError). The message stays as it was.
      */
     public function test_a_refusal_carries_the_class_of_the_error_behind_it(): void
     {
