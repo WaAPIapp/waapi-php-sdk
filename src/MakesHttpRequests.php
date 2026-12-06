@@ -137,10 +137,7 @@ trait MakesHttpRequests
             // inner "error" is a refusal.
             $data = $responseBodyArr['data'] ?? null;
             if (is_array($data) && ($data['status'] ?? null) === 'error') {
-                $reason = $data['message'] ?? 'The instance did not carry the action out.';
-                $explanation = isset($data['explanation']) ? ' ('.$data['explanation'].')' : '';
-
-                throw new FailedActionException($reason.$explanation);
+                throw FailedActionException::refused($data);
             }
         }
 
