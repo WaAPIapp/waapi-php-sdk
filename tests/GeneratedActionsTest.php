@@ -949,6 +949,40 @@ class GeneratedActionsTest extends TestCase
         ]);
     }
 
+    public function test_create_label_sends_the_right_action(): void
+    {
+        $sdk = $this->fakeAction();
+
+        $sdk->createLabel(1, 'name-value');
+
+        $this->assertActionCalled('create-label', [
+            'name' => 'name-value',
+        ]);
+    }
+
+    public function test_update_label_sends_the_right_action(): void
+    {
+        $sdk = $this->fakeAction();
+
+        $sdk->updateLabel(1, 42, 'name-value');
+
+        $this->assertActionCalled('update-label', [
+            'labelId' => 42,
+            'name' => 'name-value',
+        ]);
+    }
+
+    public function test_delete_label_sends_the_right_action(): void
+    {
+        $sdk = $this->fakeAction();
+
+        $sdk->deleteLabel(1, 42);
+
+        $this->assertActionCalled('delete-label', [
+            'labelId' => 42,
+        ]);
+    }
+
     public function test_logout_sends_the_right_action(): void
     {
         $sdk = $this->fakeAction();

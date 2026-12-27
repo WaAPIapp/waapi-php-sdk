@@ -259,8 +259,12 @@ trait ManagesInstances
 
 
     // ---------------------------------------------------------------------
-    // Generated from the OpenAPI spec by `php artisan sdk:generate-methods
-    // --flavour=php` in the proxy repository. Do not hand-edit: regenerate.
+    // Generated from the OpenAPI spec. Do not hand-edit: regenerate.
+    //
+    // One exception: the parameters of sendMedia() are in an order of their
+    // own. The generator puts a new optional field where the spec has it,
+    // before older ones, and a call without argument names would then set a
+    // different option. A new one goes to the end.
     //
     // executeInstanceAction() above stays: it is the escape hatch for any
     // action newer than the last release, and it costs nothing.
@@ -283,6 +287,11 @@ trait ManagesInstances
 
     /**
      * send a media message (image, video, audio, document)
+     *
+     * @param bool|null $asGif send a video as a GIF: it plays in a loop, without sound
+     * @param bool|null $asVideoNote send a video of at most 60 seconds as a round video message, without a caption
+     * @param bool|null $asViewOnce the recipient can open the image, video or voice message only once
+     * @param bool|null $asHd send an image with up to 2560 pixels on its longer side instead of 1600
      */
     public function sendMedia(
         int $instanceId,
@@ -296,9 +305,13 @@ trait ManagesInstances
         ?bool $asSticker = null,
         ?bool $asVoice = null,
         ?bool $asDocument = null,
-        ?bool $firedandforget = null
+        ?bool $firedandforget = null,
+        ?bool $asGif = null,
+        ?bool $asVideoNote = null,
+        ?bool $asViewOnce = null,
+        ?bool $asHd = null
     ) {
-        return $this->executeInstanceAction($instanceId, 'send-media', compact('chatId', 'mediaUrl', 'mediaBase64', 'mediaCaption', 'mediaName', 'replyToMessageId', 'previewLink', 'asSticker', 'asVoice', 'asDocument', 'firedandforget'));
+        return $this->executeInstanceAction($instanceId, 'send-media', compact('chatId', 'mediaUrl', 'mediaBase64', 'mediaCaption', 'mediaName', 'replyToMessageId', 'previewLink', 'asSticker', 'asVoice', 'asDocument', 'firedandforget', 'asGif', 'asVideoNote', 'asViewOnce', 'asHd'));
     }
 
     /**
@@ -1193,6 +1206,37 @@ trait ManagesInstances
         array $labelIds
     ) {
         return $this->executeInstanceAction($instanceId, 'change-chat-labels', compact('chatId', 'labelIds'));
+    }
+
+    /**
+     * create label
+     */
+    public function createLabel(
+        int $instanceId,
+        string $name
+    ) {
+        return $this->executeInstanceAction($instanceId, 'create-label', compact('name'));
+    }
+
+    /**
+     * rename label
+     */
+    public function updateLabel(
+        int $instanceId,
+        int $labelId,
+        string $name
+    ) {
+        return $this->executeInstanceAction($instanceId, 'update-label', compact('labelId', 'name'));
+    }
+
+    /**
+     * delete label
+     */
+    public function deleteLabel(
+        int $instanceId,
+        int $labelId
+    ) {
+        return $this->executeInstanceAction($instanceId, 'delete-label', compact('labelId'));
     }
 
     /**

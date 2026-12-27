@@ -188,6 +188,40 @@ Common actions: `send-message`, `send-media`, `send-location`, `send-vcard`, `ge
 
 For a full list of available actions and their parameters, see the [API documentation](https://waapi.readme.io).
 
+### Send media
+
+`sendMedia()` takes the options of `send-media` by name:
+
+```php
+$chatId = '491234567890@c.us';
+$video = 'https://example.com/video.mp4';
+$image = 'https://example.com/image.png';
+
+// A round video message: a video of at most 60 seconds, without a caption
+$sdk->sendMedia($instanceId, $chatId, mediaUrl: $video, asVideoNote: true);
+
+// A video that plays as a GIF: in a loop, without sound
+$sdk->sendMedia($instanceId, $chatId, mediaUrl: $video, asGif: true);
+
+// An image, video or voice message that the recipient can open only once
+$sdk->sendMedia($instanceId, $chatId, mediaUrl: $image, asViewOnce: true);
+
+// An image with up to 2560 pixels on its longer side instead of 1600
+$sdk->sendMedia($instanceId, $chatId, mediaUrl: $image, asHd: true);
+```
+
+### Manage labels
+
+Labels exist on business accounts only. The platform picks the color of a new label.
+
+```php
+$label = $sdk->createLabel($instanceId, 'VIP')->data; // id, name and hexColor
+$labelId = (int) $label['id'];
+
+$sdk->updateLabel($instanceId, $labelId, 'VIP customers');
+$sdk->deleteLabel($instanceId, $labelId);
+```
+
 ### Webhook events
 
 When configuring webhooks, use the `WebhookEvent` class for available event constants:
@@ -270,7 +304,9 @@ When an error caused the refusal, `$e->getErrorClass()` names its class, from th
 API's `data.errorClass`. `TypeError`, `ReferenceError` and `ActionError` are internal
 errors: the provider is notified.
 `ServerStatusCodeError` means the messaging platform rejected the action, for example
-because the account lacks the permission or the target no longer exists. Other values
+because the account lacks the permission or the target no longer exists.
+`RequestRefused` means the instance turned the request down, for example because a label
+with that name already exists; the exception's message says why. Other values
 can appear. It is `null` when the action was refused without an error (invalid input,
 no permission for a group).
 
