@@ -96,14 +96,7 @@ trait FakesTheApi
             'The method called a different action, or put the instance id somewhere other than the URL.'
         );
 
-        $raw = (string) $request->getBody();
-        $body = json_decode($raw, true);
-
-        // Requests go out as form_params unless the payload carries a `json`
-        // key (MakesHttpRequests::request), so the body is URL-encoded.
-        if (! is_array($body)) {
-            parse_str($raw, $body);
-        }
+        $body = $this->sentPayload();
 
         foreach ($expected as $key => $value) {
             $this->assertArrayHasKey($key, $body, "Parameter {$key} never reached the request body.");
@@ -116,6 +109,29 @@ trait FakesTheApi
                 "Parameter {$key} arrived with a different value."
             );
         }
+    }
+
+    /**
+     * The whole body of the request that went out, for a test that has to see
+     * a field nobody asked for: assertActionCalled() only looks at the fields
+     * it expects.
+     *
+     * @return array<string, mixed>
+     */
+    protected function sentPayload(): array
+    {
+        $this->assertNotEmpty($this->recorded, 'The SDK sent no request at all.');
+
+        $raw = (string) $this->recorded[0]['request']->getBody();
+        $body = json_decode($raw, true);
+
+        // Requests go out as form_params unless the payload carries a `json`
+        // key (MakesHttpRequests::request), so the body is URL-encoded.
+        if (! is_array($body)) {
+            parse_str($raw, $body);
+        }
+
+        return $body;
     }
 
     /**
